@@ -1,0 +1,282 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Όλα τα κείμενα που αλλάζουν συχνά είναι εδώ πάνω. Ό,τι είναι σε [αγκύλες] θέλει
+// τα πραγματικά στοιχεία του coach.
+
+const city = '[ΠΟΛΗ]';
+
+const contact = {
+  address: '[Διεύθυνση]',
+  phone: '[Τηλέφωνο]',
+  email: '[Email]',
+  hours: '[Ωράριο λειτουργίας]',
+};
+
+const socials = [
+  { label: 'Instagram', href: '#' },
+  { label: 'Facebook', href: '#' },
+  { label: 'TikTok', href: '#' },
+];
+
+// Cloudflare Turnstile (προστασία της φόρμας από bots). Όσο είναι κενό, δεν εμφανίζεται.
+const turnstileSiteKey = '';
+
+const pillars = ['1 προς 1 προπόνηση', 'Εξατομικευμένο πρόγραμμα', 'Διατροφική καθοδήγηση', 'Μετρήσιμα αποτελέσματα'];
+
+const services = [
+  { n: '01', t: 'Personal Training', d: 'Ιδιωτικές προπονήσεις 1 προς 1, με πρόγραμμα που αλλάζει μαζί με την πρόοδό σου.' },
+  { n: '02', t: 'Small Group', d: 'Προπόνηση σε ομάδες έως [Χ] ατόμων, με την ίδια προσοχή στην τεχνική.' },
+  { n: '03', t: 'Online Coaching', d: 'Πρόγραμμα, διατροφή και εβδομαδιαίο check-in, όπου κι αν είσαι.' },
+];
+
+const steps = [
+  { n: '01', t: 'Αξιολόγηση', d: 'Μετρήσεις, κινητικά τεστ και συζήτηση για τον στόχο σου.' },
+  { n: '02', t: 'Πλάνο', d: 'Πρόγραμμα προπόνησης και διατροφής φτιαγμένο για σένα.' },
+  { n: '03', t: 'Προπόνηση', d: 'Καθοδήγηση σε κάθε επανάληψη, με έμφαση στην τεχνική.' },
+  { n: '04', t: 'Πρόοδος', d: 'Τακτικές μετρήσεις και προσαρμογή του πλάνου.' },
+];
+
+const plans = [
+  { tag: 'Ξεκίνημα', name: 'Start', sub: 'Για όσους κάνουν το πρώτο βήμα.', price: '[ΤΙΜΗ]', items: ['[Χ] προπονήσεις / μήνα', 'Αρχική αξιολόγηση', 'Πρόγραμμα προπόνησης'] },
+  { tag: 'Το πιο δημοφιλές', name: 'Elite', sub: 'Ο πλήρης τρόπος να δουλέψουμε μαζί.', price: '[ΤΙΜΗ]', featured: true, items: ['[Χ] προπονήσεις / μήνα', 'Διατροφικό πλάνο', 'Μηνιαίες μετρήσεις', 'Υποστήριξη μέσω μηνυμάτων'] },
+  { tag: 'Από απόσταση', name: 'Online', sub: 'Καθοδήγηση χωρίς να έρθεις στον χώρο.', price: '[ΤΙΜΗ]', items: ['Εβδομαδιαίο πρόγραμμα', 'Διατροφικό πλάνο', 'Εβδομαδιαίο check-in'] },
+];
+
+const certifications = ['[Πιστοποίηση 1]', '[Πιστοποίηση 2]', '[Ειδίκευση]'];
+
+// Μόνο πραγματικές κριτικές, με την άδεια του πελάτη.
+const results = [
+  { quote: '[Κριτική πελάτη]', name: '[Όνομα]', outcome: '[Αποτέλεσμα]' },
+  { quote: '[Κριτική πελάτη]', name: '[Όνομα]', outcome: '[Αποτέλεσμα]' },
+  { quote: '[Κριτική πελάτη]', name: '[Όνομα]', outcome: '[Αποτέλεσμα]' },
+];
+
+const goals = ['Απώλεια βάρους', 'Μυϊκή μάζα', 'Δύναμη', 'Φυσική κατάσταση'];
+---
+
+<Layout>
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="logo d">ELITE<span class="accent">48</span></a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Μενού">
+    <label for="menu-toggle" class="menu-button" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </label>
+    <nav class="nav" aria-label="Κύριο μενού">
+      <a href="#services">Υπηρεσίες</a>
+      <a href="#method">Η μέθοδος</a>
+      <a href="#pricing">Πακέτα</a>
+      <a href="#coach">Ο coach</a>
+      <a href="#contact">Επικοινωνία</a>
+    </nav>
+    <a href="#contact" class="btn btn-gold header-cta">Κλείσε δωρεάν γνωριμία</a>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Personal Training Studio · {city}</p>
+      <h1 class="d">Χτίσε το<br>καλύτερο<br><span class="accent">σου εαυτό.</span></h1>
+      <p class="lead">Προσωπικές προπονήσεις σε ιδιωτικό χώρο, με πρόγραμμα φτιαγμένο για σένα, παρακολούθηση προόδου και καθοδήγηση σε κάθε βήμα.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-gold">Ξεκίνα με δωρεάν γνωριμία</a>
+        <a href="#pricing" class="btn btn-ghost">Δες τα πακέτα</a>
+      </div>
+    </div>
+    <div class="photo hero-photo">
+      <span class="big-48 d" aria-hidden="true">48</span>
+      <p class="photo-label">[Φωτογραφία του coach σε προπόνηση]</p>
+    </div>
+  </section>
+
+  <div class="strip" aria-label={pillars.join(', ')}>
+    <div class="strip-track" aria-hidden="true">
+      {[...pillars, ...pillars, ...pillars, ...pillars].map((p) => (
+        <>
+          <p class="d">{p}</p>
+          <p class="d dot">·</p>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <section id="services" class="wrap services">
+    <p class="eyebrow">Υπηρεσίες</p>
+    <h2 class="d h2">Ό,τι χρειάζεσαι.<br>Τίποτα περιττό.</h2>
+    <div class="cards">
+      {services.map((s) => (
+        <article class="card">
+          <p class="num d">{s.n}</p>
+          <h3 class="d">{s.t}</h3>
+          <p>{s.d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="method" class="wrap method">
+    <div class="method-intro">
+      <p class="eyebrow">Η μέθοδος 48</p>
+      <h2 class="d h2">Από την πρώτη μέρα, ξέρεις πού πας.</h2>
+      <p class="lead">[Τι σημαίνει το «48» για τον coach: η φιλοσοφία ή η ιστορία πίσω από το όνομα.]</p>
+    </div>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li class="step">
+          <p class="num d">{s.n}</p>
+          <div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Πακέτα</p>
+      <h2 class="d h2">Διάλεξε τον ρυθμό σου.</h2>
+      <div class="plans">
+        {plans.map((p) => (
+          <article class={p.featured ? 'plan featured' : 'plan'}>
+            <p class="tag">{p.tag}</p>
+            <h3 class="d">{p.name}</h3>
+            <p class="sub">{p.sub}</p>
+            <p class="price d">{p.price} €<span> / μήνα</span></p>
+            <ul>{p.items.map((it) => <li>{it}</li>)}</ul>
+            <a href="#contact" class="btn btn-dark">Επίλεξε πακέτο</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="coach" class="wrap coach">
+    <div class="photo coach-photo">
+      <p class="photo-label">[Πορτρέτο του coach]</p>
+    </div>
+    <div class="coach-text">
+      <p class="eyebrow" style="margin: 0">Ο coach</p>
+      <h2 class="d h2">[Όνομα Επώνυμο]</h2>
+      <p class="lead">[Λίγα λόγια για τον coach: πόσα χρόνια προπονεί, τι τον έφερε εδώ, τι πιστεύει για την προπόνηση και γιατί άνοιξε το ELITE 48.]</p>
+      <div class="chips">
+        {certifications.map((c) => <span class="chip">{c}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap results" aria-labelledby="results-title">
+    <h2 id="results-title" class="d h2">Αποτελέσματα</h2>
+    <div class="cards">
+      {results.map((r) => (
+        <figure class="card result" style="margin: 0">
+          <div class="photo"><p class="photo-label">[Πριν / Μετά]</p></div>
+          <blockquote>{r.quote}</blockquote>
+          <figcaption class="who">{r.name} · {r.outcome}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-text">
+        <h2 class="d">Η πρώτη γνωριμία<br><span class="accent">είναι δωρεάν.</span></h2>
+        <p class="lead">Πες μας τον στόχο σου και θα σε καλέσουμε για να κλείσουμε μια πρώτη συνάντηση στον χώρο.</p>
+        <address class="contact-info">{contact.address}<br>{contact.phone} · {contact.email}<br>{contact.hours}</address>
+      </div>
+
+      <form class="contact-form" action="/api/contact" method="post">
+        <fieldset>
+          <legend>Ποιος είναι ο στόχος σου;</legend>
+          <div class="goals">
+            {goals.map((g, i) => (
+              <label class="goal"><input type="radio" name="Goal" value={g} checked={i === 0}><span>{g}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="field">Ονοματεπώνυμο
+          <input name="Name" type="text" autocomplete="name" required maxlength="100">
+        </label>
+        <label class="field">Τηλέφωνο
+          <input name="Phone" type="tel" autocomplete="tel" required maxlength="30">
+        </label>
+        <label class="field">Κάτι που πρέπει να ξέρουμε; (προαιρετικό)
+          <textarea name="Message" maxlength="2000"></textarea>
+        </label>
+        <label class="trap" aria-hidden="true">Website
+          <input name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+        <input type="hidden" name="elapsed" value="">
+        {turnstileSiteKey && <div class="turnstile-box"></div>}
+        <button class="btn btn-gold" type="submit">Κλείσε τη γνωριμία</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="logo d">ELITE<span class="accent">48</span></p>
+    <nav class="socials" aria-label="Social media">
+      {socials.map((s) => <a href={s.href}>{s.label}</a>)}
+    </nav>
+    <p>© {new Date().getFullYear()} ELITE 48</p>
+  </div>
+</footer>
+
+<script is:inline define:vars={{ turnstileSiteKey }}>
+document.querySelectorAll('.nav a').forEach(function(link) {
+  link.addEventListener('click', function() { document.getElementById('menu-toggle').checked = false; });
+});
+
+(function() {
+  var form = document.querySelector('.contact-form');
+  if (!form) return;
+  var status = form.querySelector('.form-status');
+  var button = form.querySelector('button[type="submit"]');
+  var openedAt = Date.now();
+  var sentText = 'Ευχαριστούμε! Θα σε καλέσουμε σύντομα.';
+  var errorText = 'Κάτι πήγε στραβά. Δοκίμασε ξανά ή πάρε μας τηλέφωνο.';
+
+  var captcha = form.querySelector('.turnstile-box');
+  var widget = null;
+  if (captcha && turnstileSiteKey) {
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = function() {
+      widget = window.turnstile.render(captcha, { sitekey: turnstileSiteKey, appearance: 'interaction-only', theme: 'dark', 'refresh-expired': 'auto' });
+    };
+    document.head.appendChild(s);
+  }
+
+  // Χωρίς JavaScript η φόρμα επιστρέφει εδώ με ?sent=1 ή ?error=1.
+  var params = new URLSearchParams(location.search);
+  if (params.has('sent')) status.textContent = sentText;
+  if (params.has('error')) status.textContent = errorText;
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    form.elements.elapsed.value = String(Date.now() - openedAt);
+    button.disabled = true;
+    status.textContent = 'Αποστολή…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function(r) { return r.json().catch(function() { return { ok: false }; }); })
+      .then(function(result) {
+        status.textContent = result.ok ? sentText : errorText;
+        if (result.ok) form.reset();
+      })
+      .catch(function() { status.textContent = errorText; })
+      .finally(function() {
+        button.disabled = false;
+        if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+      });
+  });
+})();
+</script>
+</Layout>

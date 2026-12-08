@@ -1,0 +1,162 @@
+/* Χρώματα και γραμματοσειρές του ELITE 48. Το --accent αλλάζει το χρυσό σε όλο το site. */
+:root {
+  --bg: #0A0A0A;
+  --surface: #141311;
+  --surface-2: #1A1916;
+  --line: #2A2824;
+  --line-strong: #3A3833;
+  --text: #F2EFE8;
+  --muted: #B9B5AC;
+  --faint: #8C877D;
+  --accent: #D4A84B;
+  --cream: #F2EFE8;
+  --display: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --body: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.d { font-family: var(--display); text-transform: uppercase; font-weight: 900; letter-spacing: .01em; }
+.accent { color: var(--accent); }
+.eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.h2 { margin: 0 0 48px; font-size: clamp(44px, 6vw, 64px); line-height: 1; }
+.lead { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
+
+.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px 28px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+.btn-gold { background: var(--accent); color: var(--bg); }
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: var(--line-strong); color: var(--text); }
+.btn-ghost:hover { border-color: var(--text); }
+.btn-dark { background: var(--bg); color: var(--cream); }
+
+/* Μενού */
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(10, 10, 10, .85); backdrop-filter: blur(12px); border-bottom: 1px solid #1c1b18; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+.logo { text-decoration: none; font-size: 30px; letter-spacing: .04em; }
+.nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.header-cta { padding: 13px 20px; font-size: 15px; }
+.menu-toggle, .menu-button { display: none; }
+
+/* Hero */
+.hero { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 72px; padding-bottom: 96px; }
+.hero-text { flex: 1 1 520px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.hero h1 { margin: 0; font-size: clamp(64px, 9vw, 112px); line-height: .9; }
+.hero .lead { font-size: 19px; max-width: 520px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.photo { border-radius: 28px; background: var(--surface-2); border: 1px solid var(--line); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-label { position: relative; margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); text-align: center; padding: 0 24px; }
+.hero-photo { flex: 1 1 440px; min-height: 560px; }
+.big-48 { position: absolute; right: -20px; bottom: -70px; font-size: 380px; line-height: 1; color: #24221E; }
+
+/* Ταινία */
+.strip { border-top: 1px solid #22211D; border-bottom: 1px solid #22211D; overflow: hidden; }
+.strip-track { display: flex; gap: 40px; width: max-content; padding: 26px 0; animation: scroll 40s linear infinite; }
+.strip-track p { margin: 0; font-size: 28px; white-space: nowrap; }
+.strip-track .dot { color: var(--accent); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } }
+
+/* Κάρτες */
+section { scroll-margin-top: 80px; }
+.services { padding-top: 120px; padding-bottom: 40px; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.card { flex: 1 1 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+.card .num { margin: 0; font-size: 56px; line-height: 1; color: var(--accent); }
+.card h3 { margin: 0; font-size: 34px; }
+.card p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+/* Μέθοδος */
+.method { padding-top: 100px; padding-bottom: 100px; display: flex; flex-wrap: wrap; gap: 48px; }
+.method-intro { flex: 1 1 380px; }
+.method-intro .h2 { margin-bottom: 20px; }
+.steps { flex: 1.4 1 520px; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.step { display: flex; gap: 24px; align-items: flex-start; padding: 26px 28px; border: 1px solid var(--line); border-radius: 20px; }
+.step .num { margin: 0; font-size: 40px; line-height: 1; color: var(--accent); min-width: 56px; }
+.step h3 { margin: 0 0 6px; font-size: 20px; }
+.step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* Πακέτα */
+.pricing { background: var(--cream); color: var(--bg); }
+.pricing .wrap { padding-top: 110px; padding-bottom: 110px; }
+.pricing .eyebrow { color: #6B5320; font-weight: 700; }
+.plans { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+.plan { flex: 1 1 300px; background: #fff; border: 1px solid #D8D3C8; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px; }
+.plan.featured { background: var(--bg); color: var(--cream); border-color: var(--bg); }
+.plan .tag { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6B5320; }
+.plan.featured .tag { color: var(--accent); }
+.plan h3 { margin: 0; font-size: 40px; }
+.plan .sub { margin: 0; font-size: 15px; line-height: 1.5; opacity: .8; }
+.plan .price { margin: 8px 0; font-size: 48px; }
+.plan .price span { font-size: 20px; font-weight: 600; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; }
+.plan li::before { content: '✓'; margin-right: 10px; }
+.plan .btn { margin-top: auto; text-align: center; font-size: 15px; }
+.plan.featured .btn { background: var(--accent); color: var(--bg); }
+
+/* Coach */
+.coach { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.coach-photo { flex: 1 1 400px; min-height: 520px; }
+.coach-text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px; }
+.coach-text .h2 { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; font-size: 14px; }
+
+/* Αποτελέσματα */
+.results { padding-bottom: 120px; }
+.results .h2 { margin-bottom: 36px; }
+.result { padding: 28px; gap: 16px; }
+.result .photo { height: 220px; border-radius: 16px; }
+.result blockquote { margin: 0; font-size: 16px; line-height: 1.6; color: #D9D5CC; }
+.result .who { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+/* Επικοινωνία */
+.contact { background: var(--surface); border-top: 1px solid #22211D; }
+.contact .wrap { padding-top: 110px; padding-bottom: 110px; display: flex; flex-wrap: wrap; gap: 56px; }
+.contact-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
+.contact-text h2 { margin: 0; font-size: clamp(52px, 7vw, 80px); line-height: .95; }
+.contact-info { margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: #D9D5CC; font-style: normal; }
+.contact-form { flex: 1 1 460px; display: flex; flex-direction: column; gap: 18px; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; }
+.contact-form legend { font-size: 15px; font-weight: 600; margin-bottom: 12px; padding: 0; }
+.goals { display: flex; flex-wrap: wrap; gap: 10px; }
+.goal input { position: absolute; opacity: 0; pointer-events: none; }
+.goal span { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 15px; font-weight: 600; cursor: pointer; }
+.goal input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.goal input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
+.field input, .field textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 15px 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+.field textarea { min-height: 110px; resize: vertical; }
+.trap { position: absolute; left: -9999px; }
+.form-status { margin: 0; min-height: 1.5em; font-size: 15px; color: var(--accent); }
+
+/* Footer */
+.site-footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--faint); }
+.site-footer p { margin: 0; }
+.site-footer .logo { font-size: 22px; color: var(--text); }
+.socials { display: flex; gap: 20px; }
+.socials a { color: var(--faint); text-decoration: none; }
+.socials a:hover { color: var(--text); }
+
+/* Κινητό: το μενού γίνεται κουμπί */
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .menu-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; cursor: pointer; }
+  .nav, .header-cta { display: none; }
+  .menu-toggle:checked ~ .nav { display: flex; flex-direction: column; gap: 20px; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 24px 20px 32px; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .hero { padding-top: 40px; padding-bottom: 64px; }
+  .hero-photo { min-height: 380px; }
+  .big-48 { font-size: 260px; bottom: -50px; }
+  .card, .plan { padding: 28px; }
+  .services, .coach { padding-top: 80px; }
+  .method, .coach { padding-bottom: 80px; }
+  .pricing .wrap, .contact .wrap { padding-top: 80px; padding-bottom: 80px; }
+}

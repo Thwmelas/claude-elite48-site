@@ -1,0 +1,22 @@
+// Ρυθμίσεις για το ανέβασμα στο Cloudflare: σερβίρει το έτοιμο site από τον φάκελο dist/
+// και τρέχει το worker/index.js για τη φόρμα κράτησης (/api/contact).
+{
+  "name": "claude-elite48-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "send_email": [
+    {
+      "name": "SEND_EMAIL",
+      // TODO: το email του coach, επιβεβαιωμένο στο Cloudflare Email Routing.
+      "destination_address": "coach@example.com"
+    }
+  ]
+}
