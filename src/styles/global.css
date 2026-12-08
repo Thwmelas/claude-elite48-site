@@ -43,12 +43,12 @@ img { max-width: 100%; display: block; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--text); }
 .header-cta { padding: 13px 20px; font-size: 15px; }
-.menu-toggle, .menu-button { display: none; }
+.menu-toggle, .menu-button, .mobile-cta { display: none; }
 
 /* Hero */
 .hero { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 72px; padding-bottom: 96px; }
 .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-.hero h1 { margin: 0; font-size: clamp(64px, 9vw, 112px); line-height: .9; }
+.hero h1 { margin: 0; font-size: clamp(54px, 9vw, 112px); line-height: .9; }
 .hero .lead { font-size: 19px; max-width: 520px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .photo { border-radius: 28px; background: var(--surface-2); border: 1px solid var(--line); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -152,6 +152,8 @@ section { scroll-margin-top: 80px; }
   .menu-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; cursor: pointer; }
   .nav, .header-cta { display: none; }
   .menu-toggle:checked ~ .nav { display: flex; flex-direction: column; gap: 20px; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 24px 20px 32px; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .mobile-cta { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .site-footer { padding-bottom: 80px; }
   .hero { padding-top: 40px; padding-bottom: 64px; }
   .hero-photo { min-height: 380px; }
   .big-48 { font-size: 260px; bottom: -50px; }
